@@ -45,7 +45,7 @@ body[data-versi=malam] { --dia: #221a52; --dia-teks: #ffe9d6; --dia-garis: #6a5f
 #balas button { background: var(--balas); border-color: var(--balas-garis); }
 @media (hover: hover) { #balas button:hover { background: var(--balas-hover); } }
 #obrolan { display: flex; flex-direction: column; gap: 8px; width: min(100%, 340px); margin-bottom: 16px; }
-#obrolan p { max-width: 85%; padding: 10px 16px; border-radius: 20px; font-size: 1rem; line-height: 1.5; overflow-wrap: anywhere; text-wrap: pretty; animation: naik .45s cubic-bezier(.16, 1, .3, 1); }
+#obrolan p { max-width: 85%; padding: 10px 16px; border-radius: 20px; font-size: 1rem; line-height: 1.5; overflow-wrap: anywhere; animation: naik .45s cubic-bezier(.16, 1, .3, 1); }
 #obrolan .dia { align-self: flex-start; background: var(--dia); color: var(--dia-teks); border: 1px solid var(--dia-garis); border-bottom-left-radius: 6px; }
 #obrolan .dia:not(.mengetik) { font: italic 600 1.4375rem/1.3 var(--suara); letter-spacing: .01em; }
 #obrolan .aku { align-self: flex-end; background: var(--aku); color: var(--aku-teks); border-bottom-right-radius: 6px; }
@@ -69,4 +69,6 @@ body[data-versi=malam] { --dia: #221a52; --dia-teks: #ffe9d6; --dia-garis: #6a5f
   #obrolan .dia:not(.mengetik) { font-size: 1.25rem; }
   .pilih button { min-height: 48px; }
 }
+/* layar sangat pendek: cukup tiga pesan terakhir */
+@media (max-height: 420px) and (max-width: 520px) { #obrolan p:nth-last-child(n+4) { display: none; } }
 [hidden] { display: none !important; }
