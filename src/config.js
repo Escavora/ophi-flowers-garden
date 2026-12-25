@@ -17,3 +17,10 @@ export const VERSI = {
     kupu: [0x55aaff, 0xb368ff, 0x9fd8ff, 0xffffff, 0x40e8c0], nada: [77, 80, 84],
   },
 };
+
+// Percakapan di layar awal. `pesan` diketik satu per satu, `balas` jadi tombol jawaban.
+// Langkah terakhir tidak perlu `balas`: di situ muncul tombol Siang dan Malam.
+export const SAPAAN = [
+  { pesan: [`Hai, ${NAMA}.`, 'Aku nanam sesuatu buat kamu.'], balas: ['Apa tuh?', 'Mana?'] },
+  { pesan: ['Taman bunga. Mau lihat waktu siang atau malam?'] },
+];
