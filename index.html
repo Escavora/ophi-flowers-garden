@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Opi</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='9' fill='%23ffc24a'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Poppins:wght@500&display=swap">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<canvas id="scene" role="img" aria-label="Taman bunga untuk Opi yang berubah menjadi matahari atau bulan"></canvas>
+
+<div id="tepi"></div>
+<button id="bTukar" aria-label="Ganti ke malam"><svg class="ke-siang" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3L7 7M17 17l1.7 1.7M18.7 5.3L17 7M7 17l-1.7 1.7"/></svg><svg class="ke-malam" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg></button>
+
+<nav id="nav" aria-label="Kontrol" hidden>
+  <button id="bReplay" aria-label="Ulang dari awal" title="Ulang"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5"/></svg></button>
+  <button id="bPause" aria-label="Jeda" title="Jeda" aria-pressed="false"><svg class="off" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg><svg class="on" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>
+  <button id="bSkip" aria-label="Langsung ke akhir" title="Langsung ke akhir"><svg viewBox="0 0 24 24"><path d="M6 6v12l9-6zM18 6v12"/></svg></button>
+  <button id="bSound" aria-label="Bisukan" title="Bisukan" aria-pressed="false"><svg class="off" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.500 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg><svg class="on" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+  <button id="bMusik" aria-label="Pilih lagu sendiri" title="Pilih lagu sendiri"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></button>
+  <input id="fMusic" type="file" accept="audio/*" hidden>
+</nav>
+
+<div id="start">
+  <h1>Opi</h1>
+  <p id="sapa" role="status">Memuat…</p>
+  <div class="pilih">
+    <button id="bSiang" disabled><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.200"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.300 5.300L7 7M17 17l1.700 1.700M18.700 5.300L17 7M7 17l-1.700 1.700"/></svg>Siang</button>
+    <button id="bMalam" disabled><svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.500 4a7 7 0 0 0 10.500 10.500z"/></svg>Malam</button>
+  </div>
+</div>
+
+<script>
+  // pesan kalau taman gagal dimuat (internet mati, atau browser tanpa WebGL)
+  window.siap = false;
+  function gagalMuat() {
+    if (!window.siap) document.getElementById('sapa').textContent = 'Tamannya belum bisa dibuka. Periksa koneksi internet, lalu muat ulang halaman ini.';
+  }
+  addEventListener('error', e => { if (e.target === window || e.target.tagName === 'SCRIPT') gagalMuat(); }, true);
+  addEventListener('unhandledrejection', gagalMuat);
+</script>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

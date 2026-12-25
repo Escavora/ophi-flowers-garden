@@ -1,0 +1,71 @@
+import * as THREE from 'three';
+import { LIFT, AWAKE, AIR, VERSI } from './config.js';
+import { mixLin, smooth } from './utils.js';
+import { state } from './state.js';
+import { renderer, composer, bloom, camera } from './renderer.js';
+import { uniforms, mirror } from './scene/flowers.js';
+import { sky } from './scene/sky.js';
+import { meadow, ground, grass } from './scene/meadow.js';
+import { stars, fireflies, skyOrb, halo, petals, moveMeteor } from './scene/ambient.js';
+import { moveButterflies } from './scene/butterflies.js';
+import { placeCamera } from './camera.js';
+import { fadeMusic } from './audio.js';
+import { updateUI } from './ui.js';
+import { start } from './controls.js';
+
+start();
+window.siap = true;
+
+const warna = Object.fromEntries(['langit', 'cakrawala', 'tanah'].map(k => [k, [new THREE.Color(VERSI.siang[k]), new THREE.Color(VERSI.malam[k])]]));
+const rumput = [new THREE.Color(...VERSI.siang.rumput), new THREE.Color(...VERSI.malam.rumput)];
+const deep = [new THREE.Color(0x1c5fa8), new THREE.Color(0x0a0733)], glow = [new THREE.Color(.62, .36, .1), new THREE.Color(.16, .2, .5)];
+const orb = [new THREE.Color(1, .93, .7), new THREE.Color(1, .93, .84)], specks = [new THREE.Color(1, .75, .25), new THREE.Color(1, .7, .28)];
+let last = performance.now();
+renderer.setAnimationLoop(now => {
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  if (!state.paused) { state.clock += dt; if (state.playing) state.show += dt;
+    state.moon = state.moon < state.moonTo ? Math.min(state.moonTo, state.moon + dt / 3) : Math.max(state.moonTo, state.moon - dt / 3);
+  }
+  const { show, clock, moon } = state;
+  uniforms.uTime.value = uniforms.uClock.value = clock;
+  uniforms.uShow.value = show;
+  uniforms.uBeat.value = show < LIFT ? (show % 1.5) : 9;
+
+  const morph = smooth(LIFT, LIFT + 2.5, show);
+  meadow.visible = morph < 1;
+  meadow.position.y = -morph * 6;
+  ground.material.opacity = grass.material.opacity = 1 - morph;
+  grass.material.transparent = morph > 0;
+  const night = smooth(0, 1, moon);
+  uniforms.uArt.value = moon;
+  uniforms.uFog.value.lerpColors(...warna.cakrawala, night);
+  sky.material.uniforms.uTop.value.lerpColors(...warna.langit, night);
+  sky.material.uniforms.uRange.value.set(-.02, mixLin(.42, .2, morph));
+  sky.material.uniforms.uNight.value = night;
+  sky.material.uniforms.uWater.value = smooth(LIFT + .6, LIFT + 2.4, show);
+  uniforms.uDeep.value.lerpColors(...deep, night);
+  mirror.visible = show > LIFT + 1;
+  const lit = smooth(LIFT + 1.4, LIFT + 4, show), breathe = 1 + .04 * Math.sin(clock * 1.4);
+  halo.material.color.lerpColors(...glow, night);
+  halo.material.opacity = lit; halo.scale.setScalar(27 * breathe);
+  petals.material.uniforms.uBase.value = AIR * morph;
+  moveMeteor(night); fadeMusic(dt);
+  sky.position.copy(camera.position);
+  ground.material.color.lerpColors(...warna.tanah, night);
+  grass.material.color.lerpColors(...rumput, night);
+  skyOrb.material.color.lerpColors(...orb, night);
+  skyOrb.material.opacity = smooth(3, 5, show) * (1 - morph);
+  stars.material.opacity = night;
+  fireflies.material.color.lerpColors(...specks, night);
+  fireflies.material.opacity = (1 - morph * .7) * mixLin(.55, 1, night);
+  fireflies.position.y = Math.sin(clock * .6) * .4 + morph * AIR;
+  fireflies.rotation.y = clock * .03;
+  stars.rotation.y = clock * .006;
+  bloom.strength = (.28 - .05 * morph + .14 * smooth(AWAKE, AWAKE + 1, show)) * mixLin(.55, 1, night);
+  bloom.threshold = mixLin(.95, .86, night);
+
+  moveButterflies(show, clock);
+  placeCamera(show);
+  updateUI();
+  composer.render();
+});
