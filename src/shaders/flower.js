@@ -53,6 +53,12 @@ export const flowerMat = uniforms => new THREE.ShaderMaterial({
 
       float size = mix(aInfo.y, mix(aExtra.y, aExtra.w, k), m) * (1. + swirl * .3 + burst * .5 + ripple * .5);
       float spin = seed * 6.28 + m * 4.;
+      float calm = step(uSwirl, .5);                                // mekar: dari tengah ke luar, nama paling akhir
+      float wait = (1. - calm) * (mix(min(length(aGarden.xz), 30.) / 30. * 1.5, 1.6, step(1.08, aGarden.y)) + seed * .25);
+      float grow = 1. - pow(1. - clamp((uShow - wait) / .9, 0., 1.), 3.);
+      float open = max(grow, m);
+      size *= mix(.38, 1., open);
+      spin += (1. - open) * 2.4 * (1. - calm);
       vec2 corner = mat2(cos(spin), sin(spin), -sin(spin), cos(spin)) * position.xy;
       corner.y *= mix(.6 + .4 * fract(seed * 17.), 1., m);          // tiap bunga menoleh sedikit berbeda
       vDeep = 0.;
@@ -75,6 +81,7 @@ export const flowerMat = uniforms => new THREE.ShaderMaterial({
                 + step(1.08, aGarden.y) * .22;                       // nama selalu terang
       vGlow = mix(bed, .84 + .09 * wave, m) + ripple * .8 + beat * .3
             + awake * (part < .5 ? .1 + .1 * sin(uTime * 2.) : .05);
+      vGlow *= mix(.72, 1., open);
       vFog = smoothstep(16., 36., length(aGarden.xz)) * .75 * (1. - m);
     }`,
   fragmentShader: `
