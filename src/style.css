@@ -38,14 +38,19 @@ body[data-versi=siang] #bTukar .ke-siang, body[data-versi=malam] #bTukar .ke-mal
 #bSiang { background: #ffc24a; border-color: #ffe3a3; color: var(--bara); }
 #bMalam { background: #33409c; border-color: #93a4f5; }
 @media (hover: hover) { #bSiang:hover { background: #ffd477; } #bMalam:hover { background: #4452b8; } }
-/* percakapan pembuka */
+/* percakapan pembuka: warnanya ikut waktu */
+body { --dia: #fff4e4; --dia-teks: #54160f; --dia-garis: #f0d3a8; --aku: #ffc24a; --aku-teks: #54160f; --balas: #b3204f; --balas-hover: #c92c5e; --balas-garis: #ff9dbb; --alas: 30, 30, 8; }
+body[data-versi=malam] { --dia: #221a52; --dia-teks: #ffe9d6; --dia-garis: #6a5f98; --aku: #c3ccff; --aku-teks: #141040; --balas: #6536bd; --balas-hover: #7747d1; --balas-garis: #c2a6ff; --alas: 5, 4, 26; }
+#start { background: linear-gradient(to top, rgba(var(--alas), .82), rgba(var(--alas), .4) 34%, transparent 62%); }
+#balas button { background: var(--balas); border-color: var(--balas-garis); }
+@media (hover: hover) { #balas button:hover { background: var(--balas-hover); } }
 #obrolan { display: flex; flex-direction: column; gap: 8px; width: min(100%, 340px); margin-bottom: 16px; }
 #obrolan p { max-width: 85%; padding: 10px 16px; border-radius: 20px; font-size: 1rem; line-height: 1.5; overflow-wrap: anywhere; text-wrap: pretty; animation: naik .45s cubic-bezier(.16, 1, .3, 1); }
-#obrolan .dia { align-self: flex-start; background: var(--kaca); border: 1px solid var(--garis); border-bottom-left-radius: 6px; }
+#obrolan .dia { align-self: flex-start; background: var(--dia); color: var(--dia-teks); border: 1px solid var(--dia-garis); border-bottom-left-radius: 6px; }
 #obrolan .dia:not(.mengetik) { font: italic 600 1.4375rem/1.3 var(--suara); letter-spacing: .01em; }
-#obrolan .aku { align-self: flex-end; background: var(--krem); color: var(--bara); border-bottom-right-radius: 6px; }
+#obrolan .aku { align-self: flex-end; background: var(--aku); color: var(--aku-teks); border-bottom-right-radius: 6px; }
 .mengetik { display: flex; gap: 5px; align-items: center; min-height: 46px; }
-.mengetik i { width: 7px; height: 7px; border-radius: 50%; background: var(--krem); animation: ketik .9s ease-in-out infinite; }
+.mengetik i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; animation: ketik .9s ease-in-out infinite; }
 .mengetik i:nth-child(2) { animation-delay: .15s; }
 .mengetik i:nth-child(3) { animation-delay: .3s; }
 #balas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
