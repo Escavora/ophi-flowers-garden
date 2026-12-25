@@ -8,6 +8,7 @@ import { zoom, zoomAt, panBy, resetZoom } from './zoom.js';
 import * as sound from './audio.js';
 import { uniforms, plant } from './scene/flowers.js';
 import { setVersi, wake } from './ui.js';
+import { sapa } from './intro.js';
 
 const toMoon = () => (state.versi === 'malam' ? 1 : 0);
 
@@ -140,5 +141,5 @@ export function start() {
   if (params.has('freeze')) { state.clock = state.show; setPaused(true); }
   resize();
   $('sapa').textContent = '';
-  $('bSiang').disabled = $('bMalam').disabled = false;
+  if (!params.has('t')) sapa();
 }
