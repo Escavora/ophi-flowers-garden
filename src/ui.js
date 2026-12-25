@@ -5,6 +5,7 @@ import { state } from './state.js';
 
 export function updateUI() {
   $('bTukar').classList.toggle('muncul', state.show > AWAKE - 1 && state.moon === state.moonTo);
+  $('emas').classList.toggle('muncul', state.show > AWAKE + 1);
 }
 export function setVersi(v) {
   state.versi = document.body.dataset.versi = v;

@@ -35,3 +35,8 @@ export function useSong(file) {
   userAudio?.pause();
   userAudio = new Audio(URL.createObjectURL(file)); userAudio.loop = true; userAudio.level = 0;
 }
+
+// denting pendek, dipakai saat mengetuk taman dan membuka surat
+export function chime(nada) {
+  if (ac && !muted) nada.forEach((n, i) => tone(n, ac.currentTime + i * .07, .9, .04));
+}

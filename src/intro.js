@@ -36,6 +36,18 @@ function tanya(pilihan) {
     $('balas').replaceChildren(...tombol);
   });
 }
+export function bukaJendela(tombol, versi) {
+  const r = tombol.getBoundingClientRect();
+  const tirai = document.createElement('div');
+  tirai.id = 'buka'; tirai.className = versi; tirai.setAttribute('aria-hidden', 'true');
+  document.body.append(tirai);
+  const kecil = `inset(${r.top}px ${innerWidth - r.right}px ${innerHeight - r.bottom}px ${r.left}px round 74px 74px 20px 20px)`;
+  const besar = 'inset(0px 0px 0px 0px round 0px)';
+  const buka = tirai.animate(CALM ? [{ opacity: 0 }, { opacity: 1 }] : [{ clipPath: kecil }, { clipPath: besar }],
+    { duration: CALM ? 200 : 520, easing: 'cubic-bezier(.65, 0, .35, 1)', fill: 'forwards' });
+  buka.finished.then(() => tirai.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 700, delay: 120, fill: 'forwards' }).finished)
+    .then(() => tirai.remove());
+}
 export async function sapa() {
   let pakaiKeyboard = false;
   for (const { pesan, balas } of SAPAAN) {

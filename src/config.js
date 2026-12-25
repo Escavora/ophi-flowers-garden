@@ -24,3 +24,6 @@ export const SAPAAN = [
   { pesan: [`Hai, ${NAMA}.`, 'Aku nanam sesuatu buat kamu.'], balas: ['Apa tuh?', 'Mana?'] },
   { pesan: ['Taman bunga. Mau lihat waktu siang atau malam?'] },
 ];
+
+// Pesan yang terbuka saat kupu-kupu emas ditangkap. Situsnya publik, jangan terlalu pribadi.
+export const PESAN_RAHASIA = 'Kamu nemu kupu-kupu emasnya.';

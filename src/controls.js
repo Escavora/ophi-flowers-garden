@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { VERSI, LIFT, AWAKE } from './config.js';
+import { VERSI, LIFT, AWAKE, PESAN_RAHASIA } from './config.js';
 import { $ } from './utils.js';
 import { state } from './state.js';
 import { canvas, camera, resize } from './renderer.js';
@@ -8,7 +8,7 @@ import { zoom, zoomAt, panBy, resetZoom } from './zoom.js';
 import * as sound from './audio.js';
 import { uniforms, plant } from './scene/flowers.js';
 import { setVersi, wake } from './ui.js';
-import { sapa } from './intro.js';
+import { sapa, bukaJendela } from './intro.js';
 
 const toMoon = () => (state.versi === 'malam' ? 1 : 0);
 
@@ -39,8 +39,10 @@ function setPaused(v) {
 function seek(t) {
   state.show = t; drag.tYaw = drag.tPitch = 0; resetZoom(); setPaused(false);
 }
-$('bSiang').onclick = () => mulai('siang');
-$('bMalam').onclick = () => mulai('malam');
+for (const [id, versi] of [['bSiang', 'siang'], ['bMalam', 'malam']])
+  $(id).onclick = () => { bukaJendela($(id), versi); mulai(versi); };
+$('pesanRahasia').textContent = PESAN_RAHASIA;
+$('emas').onclick = () => { $('surat').showModal(); sound.chime(VERSI[state.versi].nada); };
 $('bTukar').onclick = () => {
   setVersi(state.versi === 'siang' ? 'malam' : 'siang');
   state.moonTo = toMoon(); setPaused(false);
@@ -106,7 +108,7 @@ canvas.addEventListener('pointerup', e => {
   lift(e);
   if (down && Math.hypot(e.clientX - down.x, e.clientY - down.y) < 8 && project(e)) {
     uniforms.uRipples.value[rippleIdx++ % 6].set(hit.x, hit.y, hit.z, state.clock);
-    if (sound.ac && !sound.muted && !state.paused) VERSI[state.versi].nada.forEach((n, i) => sound.tone(n, sound.ac.currentTime + i * .07, .9, .04));
+    if (!state.paused) sound.chime(VERSI[state.versi].nada);
   }
   down = null;
   if (e.pointerType !== 'mouse') away();
@@ -119,7 +121,7 @@ canvas.addEventListener('wheel', e => {
   zoomAt(Math.exp(-px * (e.ctrlKey ? .01 : .0015)), e.clientX, e.clientY);     // ctrlKey = cubit di touchpad
 }, { passive: false });
 addEventListener('keydown', e => {
-  if (e.ctrlKey || e.metaKey || e.altKey || !state.playing) return;
+  if (e.ctrlKey || e.metaKey || e.altKey || !state.playing || $('surat').open) return;
   if (e.key === '+' || e.key === '=') zoomAt(1.2, innerWidth / 2, innerHeight / 2);
   else if (e.key === '-') zoomAt(1 / 1.2, innerWidth / 2, innerHeight / 2);
   else if (e.key === '0') resetZoom();
