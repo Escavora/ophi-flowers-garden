@@ -65,7 +65,7 @@ renderer.setAnimationLoop(now => {
   bloom.threshold = mixLin(.95, .86, night);
 
   moveButterflies(show, clock);
-  placeCamera(show);
+  placeCamera(show, dt);
   updateUI();
   composer.render();
 });

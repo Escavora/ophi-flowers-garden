@@ -6,7 +6,7 @@ import { zoom, stepZoom } from './zoom.js';
 
 export const drag = { yaw: 0, pitch: 0, tYaw: 0, tPitch: 0 };
 const look = new THREE.Vector3(), endPos = new THREE.Vector3(), endLook = new THREE.Vector3(0, AIR + 1.4, 0);
-export function placeCamera(show) {
+export function placeCamera(show, dt) {
   const p = smooth(1, LIFT, show);           // diam sebentar supaya namanya terbaca
   const height = 27 - 23 * Math.pow(p, .65);
   const radius = .1 + 13 * Math.sin(p * Math.PI * .5);
@@ -26,8 +26,9 @@ export function placeCamera(show) {
   look.lerp(endLook, q);
 
   // geser pandangan hasil drag
-  drag.yaw += (drag.tYaw - drag.yaw) * .08;
-  drag.pitch += (drag.tPitch - drag.pitch) * .08;
+  const ease = 1 - Math.exp(-dt * 5);
+  drag.yaw += (drag.tYaw - drag.yaw) * ease;
+  drag.pitch += (drag.tPitch - drag.pitch) * ease;
   const off = camera.position.clone().sub(look);
   const s = new THREE.Spherical().setFromVector3(off);
   s.theta += drag.yaw;
@@ -36,7 +37,7 @@ export function placeCamera(show) {
   camera.position.y = Math.max(mixLin(1.6, AIR + .5, q), camera.position.y);
   camera.lookAt(look);
 
-  stepZoom();
+  stepZoom(dt);
   camera.zoom = zoom.z;
   const lens = innerHeight * (endLook.y - middle) / viewH * q;
   camera.setViewOffset(innerWidth, innerHeight, zoom.x, lens * zoom.z + zoom.y, innerWidth, innerHeight);

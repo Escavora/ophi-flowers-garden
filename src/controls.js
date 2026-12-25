@@ -11,15 +11,23 @@ import { setVersi, wake } from './ui.js';
 
 const toMoon = () => (state.versi === 'malam' ? 1 : 0);
 
+// layar diredupkan dulu supaya pergantian tidak melompat; panggilan baru membatalkan yang lama
+let tunda;
+function redupLalu(aksi) {
+  clearTimeout(tunda);
+  canvas.classList.add('redup');
+  tunda = setTimeout(() => { aksi(); canvas.classList.remove('redup'); }, 230);
+}
+function lompat(t) {
+  redupLalu(() => { state.moon = state.moonTo = toMoon(); plant(); state.playing = true; seek(t); });
+}
 function begin(pilihan) {
   const swap = pilihan !== state.versi;
   setVersi(pilihan);
   $('start').classList.add('pergi'); $('nav').hidden = false; wake();
-  canvas.classList.toggle('redup', swap);
-  setTimeout(() => {
-    if (swap) { state.moon = state.moonTo = toMoon(); plant(); }
-    canvas.classList.remove('redup'); state.show = 0; state.playing = true;
-  }, swap ? 400 : 0);
+  const jalan = () => { state.show = 0; state.playing = true; };
+  if (swap) redupLalu(() => { state.moon = state.moonTo = toMoon(); plant(); jalan(); });
+  else jalan();
 }
 function mulai(v) { sound.unlockAudio(); begin(v); sound.playMusic(); }
 function setPaused(v) {
@@ -36,8 +44,8 @@ $('bTukar').onclick = () => {
   setVersi(state.versi === 'siang' ? 'malam' : 'siang');
   state.moonTo = toMoon(); setPaused(false);
 };
-$('bReplay').onclick = () => { state.moon = state.moonTo; plant(); sound.current().currentTime = 0; seek(0); };
-$('bSkip').onclick = () => seek(AWAKE);
+$('bReplay').onclick = () => { sound.current().currentTime = 0; lompat(0); };
+$('bSkip').onclick = () => lompat(AWAKE);
 $('bPause').onclick = () => setPaused(!state.paused);
 $('bSound').onclick = () => {
   const muted = sound.toggleMute();

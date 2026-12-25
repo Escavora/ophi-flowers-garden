@@ -7,17 +7,22 @@
 html, body { height: 100%; overflow: hidden; background: var(--malam); font-family: Poppins, system-ui, sans-serif; color: var(--putih); }
 canvas#scene { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; }
 canvas#scene:active { cursor: grabbing; }
-canvas#scene { transition: opacity .4s; }
-canvas#scene.redup { opacity: 0; }
+canvas#scene { transition: opacity .45s cubic-bezier(.16, 1, .3, 1); }
+canvas#scene.redup { opacity: 0; transition-duration: .22s; }
+/* tombol muncul halus, dan terasa saat ditekan */
+@keyframes masuk { from { opacity: 0; } }
+nav:not([hidden]), .pilih button:not(:disabled) { animation: masuk .25s ease-out; }
 #tepi { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(4, 2, 24, .3)); }
 nav { position: fixed; top: max(12px, env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right)); display: flex; gap: 8px; transition: opacity .5s; }
 body.diam nav:not(:focus-within) { opacity: 0; pointer-events: none; }
-button { font: 500 16px Poppins, sans-serif; color: var(--putih); background: var(--kaca); border: 1px solid var(--garis); border-radius: 99px; min-height: 48px; min-width: 48px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 10px; touch-action: manipulation; transition: background .2s; }
+button { font: 500 16px Poppins, sans-serif; color: var(--putih); background: var(--kaca); border: 1px solid var(--garis); border-radius: 99px; min-height: 48px; min-width: 48px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 10px; touch-action: manipulation; transition: background .2s, transform .15s cubic-bezier(.16, 1, .3, 1); }
+button:active { transform: scale(.94); }
+@media (prefers-reduced-motion: reduce) { button:active { transform: none; } }
 @media (hover: hover) { button:hover { background: #3a2f6b; } }
 button:focus-visible { outline: 3px solid var(--emas); outline-offset: 2px; }
 svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 button[aria-pressed=true] .off, button:not([aria-pressed=true]) .on { display: none; }
-#bTukar { position: fixed; left: 50%; bottom: max(22px, env(safe-area-inset-bottom)); translate: -50% 0; width: 60px; height: 60px; visibility: hidden; opacity: 0; transition: opacity .8s, visibility .8s, background .2s; }
+#bTukar { position: fixed; left: 50%; bottom: max(22px, env(safe-area-inset-bottom)); translate: -50% 0; width: 60px; height: 60px; visibility: hidden; opacity: 0; transition: opacity .8s, visibility .8s, background .2s, transform .15s; }
 #bTukar.muncul { visibility: visible; opacity: 1; }
 #bTukar svg { width: 26px; height: 26px; }
 body[data-versi=siang] #bTukar .ke-siang, body[data-versi=malam] #bTukar .ke-malam { display: none; }

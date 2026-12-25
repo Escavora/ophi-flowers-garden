@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { VERSI, LIFT, AIR } from '../config.js';
-import { BUTTERFLIES, ART_Y, rand, pick, smooth, canvasTex } from '../utils.js';
+import { BUTTERFLIES, ART_Y, CALM, rand, pick, smooth, canvasTex } from '../utils.js';
 import { scene } from '../renderer.js';
 import { uniforms } from './flowers.js';
 
@@ -69,10 +69,11 @@ scene.add(butterflies);
 
 export function moveButterflies(show, time) {
   const vortex = smooth(LIFT, LIFT + 1.4, show), settle = smooth(LIFT + 1.6, LIFT + 4, show);
+  const turn = CALM ? .4 : 5, rise = CALM ? 1.5 : 5;
   flock.forEach((b, i) => {
-    const a = b.a + time * b.w + vortex * 5;
+    const a = b.a + time * b.w + vortex * turn;
     const x = Math.cos(a) * b.r * (1 - vortex * .5), z = Math.sin(a) * b.r * (1 - vortex * .5);
-    const y = b.h + Math.sin(time * 1.4 + b.ph) * .4 + vortex * (b.lift * 5);
+    const y = b.h + Math.sin(time * 1.4 + b.ph) * .4 + vortex * (b.lift * rise);
     const ea = b.ph + time * b.w * .5;                     // lingkaran di sekitar gambar
     const ex = Math.cos(ea) * b.ring * .92, ey = Math.max(AIR + 1 + b.lift * .5, ART_Y + Math.sin(ea) * b.ring) + Math.sin(time * 2 + b.ph) * .3;
     const ez = Math.sin(b.ph * 3) * 2.5;

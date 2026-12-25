@@ -24,6 +24,7 @@ export function zoomAt(factor, clientX, clientY) {
 }
 export function panBy(dx, dy) { target.x -= dx; target.y -= dy; limit(); }
 export function resetZoom() { target.z = 1; target.x = target.y = 0; }
-export function stepZoom() {
-  for (const key in zoom) zoom[key] = mixLin(zoom[key], target[key], .25);
+export function stepZoom(dt) {
+  const k = 1 - Math.exp(-dt * 17);          // sama cepatnya di layar 60 Hz maupun 144 Hz
+  for (const key in zoom) zoom[key] = mixLin(zoom[key], target[key], k);
 }
