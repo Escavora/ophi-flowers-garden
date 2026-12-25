@@ -26,4 +26,4 @@ export const SAPAAN = [
 ];
 
 // Pesan yang terbuka saat kupu-kupu emas ditangkap. Situsnya publik, jangan terlalu pribadi.
-export const PESAN_RAHASIA = 'Kamu nemu kupu-kupu emasnya.';
+export const PESAN_RAHASIA = 'Yeayy, kamu nemu kupu-kupu emasnya';
