@@ -5,3 +5,4 @@ dist/
 *.log
 Thumbs.db
 desktop.ini
+.vite/
