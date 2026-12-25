@@ -8,7 +8,7 @@ import { zoom, zoomAt, panBy, resetZoom } from './zoom.js';
 import * as sound from './audio.js';
 import { uniforms, plant } from './scene/flowers.js';
 import { setVersi, wake } from './ui.js';
-import { sapa } from './intro.js';
+import { sapa, pasangGeser } from './intro.js';
 
 const toMoon = () => (state.versi === 'malam' ? 1 : 0);
 
@@ -41,6 +41,7 @@ function seek(t) {
 }
 $('bSiang').onclick = () => mulai('siang');
 $('bMalam').onclick = () => mulai('malam');
+pasangGeser(mulai);
 $('bTukar').onclick = () => {
   setVersi(state.versi === 'siang' ? 'malam' : 'siang');
   state.moonTo = toMoon(); setPaused(false);

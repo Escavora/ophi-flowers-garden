@@ -22,5 +22,5 @@ export const VERSI = {
 // Langkah terakhir tidak perlu `balas`: di situ muncul tombol Siang dan Malam.
 export const SAPAAN = [
   { pesan: [`Hai, ${NAMA}.`, 'Aku nanam sesuatu buat kamu.'], balas: ['Apa tuh?', 'Mana?'] },
-  { pesan: ['Taman bunga. Mau lihat waktu siang atau malam?'] },
+  { pesan: ['Taman bunga. Geser mataharinya, mau siang atau malam?'] },
 ];
