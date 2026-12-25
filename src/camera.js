@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { LIFT, AIR } from './config.js';
 import { ART_Y, ART_W, CALM, mixLin, smooth } from './utils.js';
 import { camera } from './renderer.js';
+import { zoom, stepZoom } from './zoom.js';
 
 export const drag = { yaw: 0, pitch: 0, tYaw: 0, tPitch: 0 };
 const look = new THREE.Vector3(), endPos = new THREE.Vector3(), endLook = new THREE.Vector3(0, AIR + 1.4, 0);
@@ -35,5 +36,8 @@ export function placeCamera(show) {
   camera.position.y = Math.max(mixLin(1.6, AIR + .5, q), camera.position.y);
   camera.lookAt(look);
 
-  camera.setViewOffset(innerWidth, innerHeight, 0, innerHeight * (endLook.y - middle) / viewH * q, innerWidth, innerHeight);
+  stepZoom();
+  camera.zoom = zoom.z;
+  const lens = innerHeight * (endLook.y - middle) / viewH * q;
+  camera.setViewOffset(innerWidth, innerHeight, zoom.x, lens * zoom.z + zoom.y, innerWidth, innerHeight);
 }
